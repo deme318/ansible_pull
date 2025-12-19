@@ -1,0 +1,16 @@
+---
+- hosts: localhost
+  connection: local
+  become: true
+  tasks:
+
+  - name: Mise à jour du serveur
+    ansible.builtin.apt:
+      update_cache: yes
+      upgrade: dist
+
+
+  - name: Installation de apache2
+    ansible.builtin.apt:
+      name: apache2
+      state: latest
